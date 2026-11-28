@@ -30,10 +30,10 @@ test("skip link moves keyboard focus to main content", async ({ page }) => {
   await expect(page.getByRole("main")).toBeFocused();
 });
 
-test("ambience starts off and reduced motion disables animation", async ({ page }) => {
+test("no audio controls and reduced motion disables animation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("button", { name: "Enable ambient space audio" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".ambient-toggle, audio")).toHaveCount(0);
   await expect(page.locator(".hero-art")).toHaveCount(0);
   await expect(page.getByRole("complementary", { name: "Engineering portfolio overview" })).toBeVisible();
   const state = await page.locator(".engineering-panel").evaluate(element => ({
