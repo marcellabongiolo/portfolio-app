@@ -31,4 +31,4 @@ Atualize os projetos, textos e links em index.html. A paleta e os estilos respon
 
 ## Verificações de interface
 
-`npm install`, `npx playwright install chromium` e `npm run test:e2e` executam verificações em Chromium para navegação a 360 px, ausência de transbordamento horizontal, fechamento do menu pelo teclado, foco do atalho ao conteúdo, áudio desligado inicialmente e movimento reduzido. `npm test` executa os testes leves de comportamento existentes. Esses testes não equivalem a uma auditoria completa com leitores de tela.
+`npm install`, `npx playwright install chromium` e `npm run test:e2e` executam verificações em Chromium para navegação a 360 px, ausência de transbordamento horizontal, fechamento do menu pelo teclado, foco do atalho ao conteúdo, ausência de controles de áudio e movimento reduzido. `npm test` executa os testes leves de comportamento existentes. Esses testes não equivalem a uma auditoria completa com leitores de tela.
