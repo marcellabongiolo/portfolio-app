@@ -34,8 +34,10 @@ test("ambience starts off and reduced motion disables animation", async ({ page 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("button", { name: "Enable ambient space audio" })).toHaveAttribute("aria-pressed", "false");
-  const state = await page.locator(".hero-art").evaluate(element => ({
-    animation: getComputedStyle(element, "::after").animationName,
+  await expect(page.locator(".hero-art")).toHaveCount(0);
+  await expect(page.getByRole("complementary", { name: "Engineering portfolio overview" })).toBeVisible();
+  const state = await page.locator(".engineering-panel").evaluate(element => ({
+    animation: getComputedStyle(element).animationName,
     scroll: getComputedStyle(document.documentElement).scrollBehavior,
   }));
   expect(state.animation).toBe("none");
